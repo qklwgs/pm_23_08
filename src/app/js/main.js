@@ -64,8 +64,52 @@ function renderSkills(containerId, skills) {
   });
 }
 
+function showErrorMessage(message) {
+  var existingAlert = document.getElementById('ajaxErrorAlert');
+  if (existingAlert) {
+    existingAlert.textContent = message;
+    return;
+  }
+
+  var alertBox = document.createElement('div');
+  alertBox.id = 'ajaxErrorAlert';
+  alertBox.className = 'alert alert-danger m-3';
+  alertBox.setAttribute('role', 'alert');
+  alertBox.textContent = message;
+
+  document.body.insertBefore(alertBox, document.body.firstChild);
+}
+
+function loadData(url, onSuccess) {
+  fetch(url)
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error('Error HTTP: ' + response.status);
+      }
+      return response.json();
+    })
+    .then(function (data) {
+      if (typeof onSuccess === 'function') {
+        onSuccess(data);
+      }
+    })
+    .catch(function (error) {
+      console.error('Error while loading JSON:', error);
+      showErrorMessage('The page data could not be loaded. Check the file data.json.');
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
-  setPersonName('personName', PERSON_FULL_NAME);
   initSectionToggles();
-  renderSkills('skillslist', SKILLS_DATA);
+
+  loadData('data.json', function (data) {
+    if (data && data.person) {
+      var fullName = data.person.firstName + ' ' + data.person.lastName;
+      setPersonName('personName', fullName);
+    }
+
+    if (data && Array.isArray(data.skills)) {
+      renderSkills('skillslist', data.skills);
+    }
+  });
 });

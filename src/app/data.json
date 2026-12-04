@@ -6,7 +6,7 @@
   },
   "skills": [
     { "name": "HTML5 / CSS3", "level": 90 },
-    { "name": "JavaScript (DOM & Events)", "level": 80 },
+    { "name": "JavaScript", "level": 80 },
     { "name": "AJAX & JSON", "level": 75 },
     { "name": "Git / GitHub", "level": 85 },
     { "name": "Bootstrap 5", "level": 85 },
