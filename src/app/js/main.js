@@ -1,11 +1,11 @@
-// var PERSON_FULL_NAME = 'Noel Taylor';
-// var SKILLS_DATA = [
-//   { name: 'HTML5 / CSS3', level: 90 },
-//   { name: 'JavaScript', level: 80 },
-//   { name: 'Git / GitHub', level: 85 },
-//   { name: 'Bootstrap 5', level: 85 },
-//   { name: 'SASS / SCSS', level: 80 }
-// ];
+var PERSON_FULL_NAME = 'Noel Taylor';
+var SKILLS_DATA = [
+  { name: 'HTML5 / CSS3', level: 90 },
+  { name: 'JavaScript', level: 80 },
+  { name: 'Git / GitHub', level: 85 },
+  { name: 'Bootstrap 5', level: 85 },
+  { name: 'SASS / SCSS', level: 80 }
+];
 
 function setPersonName(elementId, fullName) {
   const nameElement = document.getElementById(elementId);
