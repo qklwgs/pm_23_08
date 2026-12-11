@@ -8,21 +8,21 @@ var SKILLS_DATA = [
 ];
 
 function setPersonName(elementId, fullName) {
-  const nameElement = document.getElementById(elementId);
+  var nameElement = document.getElementById(elementId);
   if (nameElement) {
     nameElement.textContent = fullName;
   }
 }
 
 function initSectionToggles() {
-  const arrows = document.querySelectorAll('.section-arrow');
+  var arrows = document.querySelectorAll('.section-arrow');
 
   arrows.forEach(function (arrow) {
     arrow.addEventListener('click', function () {
-      const block = arrow.closest('.block');
+      var block = arrow.closest('.block');
       if (!block) return;
 
-      const content = block.querySelector('.block-content');
+      var content = block.querySelector('.block-content');
       if (content) {
         content.classList.toggle('is-hidden');
       }
@@ -33,19 +33,19 @@ function initSectionToggles() {
 }
 
 function renderSkills(containerId, skills) {
-  const container = document.getElementById(containerId);
+  var container = document.getElementById(containerId);
   if (!container) return;
 
   container.innerHTML = '';
 
   skills.forEach(function (skill) {
-    const li = document.createElement('li');
+    var li = document.createElement('li');
     li.className = 'skill';
 
-    const title = document.createElement('span');
+    var title = document.createElement('span');
     title.textContent = skill.name;
 
-    const progress = document.createElement('div');
+    var progress = document.createElement('div');
     progress.className = 'progress';
     progress.setAttribute('role', 'progressbar');
     progress.setAttribute('aria-label', skill.name);
@@ -53,7 +53,7 @@ function renderSkills(containerId, skills) {
     progress.setAttribute('aria-valuemin', '0');
     progress.setAttribute('aria-valuemax', '100');
 
-    const progressBar = document.createElement('div');
+    var progressBar = document.createElement('div');
     progressBar.className = 'progress-bar';
     progressBar.style.width = skill.level + '%';
 
@@ -64,52 +64,8 @@ function renderSkills(containerId, skills) {
   });
 }
 
-function showErrorMessage(message) {
-  var existingAlert = document.getElementById('ajaxErrorAlert');
-  if (existingAlert) {
-    existingAlert.textContent = message;
-    return;
-  }
-
-  var alertBox = document.createElement('div');
-  alertBox.id = 'ajaxErrorAlert';
-  alertBox.className = 'alert alert-danger m-3';
-  alertBox.setAttribute('role', 'alert');
-  alertBox.textContent = message;
-
-  document.body.insertBefore(alertBox, document.body.firstChild);
-}
-
-function loadData(url, onSuccess) {
-  fetch(url)
-    .then(function (response) {
-      if (!response.ok) {
-        throw new Error('Error HTTP: ' + response.status);
-      }
-      return response.json();
-    })
-    .then(function (data) {
-      if (typeof onSuccess === 'function') {
-        onSuccess(data);
-      }
-    })
-    .catch(function (error) {
-      console.error('Error while loading JSON:', error);
-      showErrorMessage('The page data could not be loaded. Check the file data.json.');
-    });
-}
-
 document.addEventListener('DOMContentLoaded', function () {
+  setPersonName('personName', PERSON_FULL_NAME);
   initSectionToggles();
-
-  loadData('data.json', function (data) {
-    if (data && data.person) {
-      var fullName = data.person.firstName + ' ' + data.person.lastName;
-      setPersonName('personName', fullName);
-    }
-
-    if (data && Array.isArray(data.skills)) {
-      renderSkills('skillslist', data.skills);
-    }
-  });
+  renderSkills('skillslist', SKILLS_DATA);
 });
