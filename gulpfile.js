@@ -62,11 +62,17 @@ function browserSyncReloadTask(cb){
     cb();
 }
 
+function jsonTask(){
+  return src('src/app/*.json')
+    .pipe(dest('dist'))
+}
+
 function watchTask(){
     watch('src/app/**/*.html', series(htmlTask, browserSyncReloadTask));
     watch('src/app/scss/**/*.scss', series(scssTask, browserSyncReloadTask));
     watch('src/app/js/**/*.js', series(jsTask, browserSyncReloadTask));
     watch('src/app/imgs/**/*', series(imgsTask, browserSyncReloadTask));
+    watch('src/app/*.json', series(jsonTask, browserSyncReloadTask));
 }
 
 function copyBootstrapCssTask(){
@@ -94,6 +100,7 @@ exports.scss = scssTask;
 exports.js = jsTask;
 exports.imgs = imgsTask;
 exports.browserSync = browserSyncTask;
+exports.jsonTask = jsonTask;
 exports.watch = watchTask;
 
 exports.copyBootstrapCssTask = copyBootstrapCssTask;
@@ -102,6 +109,6 @@ exports.copyIconsCssTask = copyIconsCssTask;
 exports.copyIconsFontsTask = copyIconsFontsTask;
 
 exports.default = series(
-    parallel(copyBootstrapCssTask, copyBootstrapJsTask, copyIconsCssTask, copyIconsFontsTask, htmlTask, scssTask, jsTask, imgsTask),
+    parallel(copyBootstrapCssTask, copyBootstrapJsTask, copyIconsCssTask, copyIconsFontsTask, htmlTask, scssTask, jsTask, imgsTask, jsonTask),
     parallel(browserSyncTask, watchTask)
 )
